@@ -40,11 +40,18 @@ def retrieve(fields):
 
 def generate(context):
     # Send only allowlisted process guidance. The model never sees document text.
+    # Restrict the model vocabulary to retrieved IDs. Still reject duplicates below.
+    schema = Draft.model_json_schema()
+    citations = schema["properties"]["citations"]
+    citations.update(minItems=len(context), maxItems=len(context))
+    citations["items"]["enum"] = list(context)
+    schema["properties"]["note"].update(minLength=1, maxLength=300)
     prompt = ("Write one short administrative review reminder based only on these rules. "
               "Return JSON with note and citations, listing every rule ID exactly once. "
-              "Never recommend clinical action. Rules: " + json.dumps(context))
+              "Use exactly these citation IDs: " + json.dumps(list(context)) +
+              ". Never recommend clinical action. Rules: " + json.dumps(context))
     payload = {"model": os.getenv("LLM_MODEL", "llama3.2"), "stream": False,
-               "format": Draft.model_json_schema(), "prompt": prompt, "options": {"temperature": 0}}
+               "format": schema, "prompt": prompt, "options": {"temperature": 0}}
     request = urllib.request.Request("http://localhost:11434/api/generate",
                                      json.dumps(payload).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=15) as response:
