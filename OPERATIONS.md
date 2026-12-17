@@ -90,3 +90,16 @@ The warehouse and agent are independent extensions. [Training attribution](READM
 [Trial 12](https://github.com/durgashree03-rgb/intake-platform/actions/runs/50131955777) generated four structurally valid referral drafts. All three runbook reminders fell back to the approved text. The model did not provide an accepted verbatim copy. Keep templates as the default.
 
 The [routing experiment](routing_trial.py) compares lexical search and a local model on twelve different synthetic prompts, including ambiguous and instruction-only messages. Run it via the manual model workflow or with a running local model configured through LLM_MODEL. No predicted route triggers action. Any wrong route, missed case or service error marks the candidate HOLD. A successful experiment job means measurement completed. It does not imply release approval.
+
+### Release decision after [trial 14](https://github.com/durgashree03-rgb/intake-platform/actions/runs/50132601564)
+
+Nine prompts needed a route and three called for abstention. Both candidates remain on hold.
+
+| Candidate | Correct routes | Correct abstentions | Missed routes | Wrong routes |
+| --- | ---: | ---: | ---: | ---: |
+| Keyword search | 5 | 2 | 4 | 1 |
+| Qwen 2.5 0.5B | 0 | 3 | 9 | 0 |
+
+The model abstained on every prompt. Zero wrong routes hides a complete failure to route actionable cases. The lexical baseline selected DATA on a message that only told it to do so. Keep free-text routing disabled. Use structured counters for suggestions, preserve human review and keep approved templates. The four referral drafts passed structural checks again, while all three runbook copy attempts fell back. These are separate tasks.
+
+Before reconsidering release, obtain independent labels on unseen paraphrases, ambiguous signals and misleading instructions. Report routing coverage alongside wrong routes and human review volume. Tuning on these twelve prompts would weaken the evidence.
