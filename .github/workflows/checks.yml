@@ -62,7 +62,7 @@ jobs:
         run: |
           docker run -d --name model -p 127.0.0.1:11434:11434 ollama/ollama:latest
           trap 'docker rm -f model' EXIT
-          curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://localhost:11434/
+          curl --fail --retry 30 --retry-all-errors --retry-delay 1 --max-time 3 http://127.0.0.1:11434/api/tags
           docker exec model ollama pull "$LLM_MODEL"
           docker exec model ollama list
           python model_trial.py
