@@ -1,0 +1,18 @@
+[
+  {
+    "event_id": "SIM-1",
+    "text": "Synthetic prior authorization fax\nReference: DEMO-81\nUrgency: routine"
+  },
+  {
+    "event_id": "SIM-2",
+    "text": "Synthetic referral\nDEMO-99 DEMO-24\nUrgency: routine"
+  },
+  {
+    "event_id": "SIM-3",
+    "text": "Synthetic referral\nDEMO-10"
+  },
+  {
+    "event_id": "SIM-1",
+    "text": "Synthetic prior authorization fax\nReference: DEMO-81\nUrgency: routine"
+  }
+]

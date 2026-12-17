@@ -4,6 +4,20 @@ What happens when a document contains conflicting references, a model invents a 
 
 The project uses synthetic input and was developed with AI assistance. It contains no employer code. Every intake response requires human review.
 
+[![Verification](https://github.com/durgashree03-rgb/intake-platform/actions/workflows/checks.yml/badge.svg)](https://github.com/durgashree03-rgb/intake-platform/actions)
+
+**Start with the [review pipeline](DELIVERY.md)** for a synthetic healthcare fax, a rule-grounded assistant and replay-safe PostgreSQL reporting. Read the [evaluation](EVALUATION.md) for two extraction failures, or run the [outage drill](drill.py) to see when a release should stop.
+
+## Training and project origin
+
+This AI-assisted portfolio implementation draws on healthcare document workflow experience. The examples are invented and contain no patient records, employer code or course solutions.
+
+Intellipaat training included *Online Session-MS SQL Weekday-BC=261011* (SQL Assignment – 1, SQL Assignment – 2, SQL Assignment – 3, SQL Case Study – 1 and SQL Case Study – 2) and *Online Session-EPGC Cloud-BC=231111 B_(AWS)* (Assignment – Python Basic Constructs). The exercises covered Python fundamentals and working with relational data. My independent extension uses those skills to validate synthetic records, handle duplicates and aggregate daily results in PostgreSQL. The API and model workflow are independent of the course assignments.
+
+## Model trial
+
+With a local Ollama model installed, run `LLM_MODEL=llama3.2 python model_trial.py`. The trial reports generated versus fallback responses and elapsed seconds for four synthetic cases. It checks routing and output structure. Clinical accuracy and production performance are outside this exercise.
+
 ## Try the outage drill
 
 Use Python 3.12 from the repository root.
