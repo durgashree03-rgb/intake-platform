@@ -40,3 +40,6 @@ if __name__ == "__main__":
         output = decide({key: (20, 100)}, generate)
         print("runbook", key, output["mode"])
         assert output["citation"] == key and output["note"] == BOOK[key][1]
+
+    from routing_trial import report
+    report()

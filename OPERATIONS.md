@@ -84,3 +84,9 @@ The optional manually dispatched model job runs the original four referral cases
 Example exercise update — “Draft reminders are degraded. Reviewers can still use the rule checklist. We paused rollout and will report the next canary result in 15 minutes.”
 
 The warehouse and agent are independent extensions. [Training attribution](README.md) covers the original Intellipaat Python and SQL exercises.
+
+## Live experiment history
+
+[Trial 12](https://github.com/durgashree03-rgb/intake-platform/actions/runs/50131955777) generated four structurally valid referral drafts. All three runbook reminders fell back to the approved text. The model did not provide an accepted verbatim copy. Keep templates as the default.
+
+The [routing experiment](routing_trial.py) compares lexical search and a local model on twelve different synthetic prompts, including ambiguous and instruction-only messages. Run it via the manual model workflow or with a running local model configured through LLM_MODEL. No predicted route triggers action. Any wrong route, missed case or service error marks the candidate HOLD. A successful experiment job means measurement completed. It does not imply release approval.
