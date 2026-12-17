@@ -32,3 +32,11 @@ if __name__ == "__main__":
     print(quality())
     if not quality()["counts"].get("generated"):
         raise RuntimeError("No valid model drafts")
+
+    # Optional live trial of bounded runbook drafting. Report fallback separately.
+    from review import generate
+    from triage import decide, BOOK
+    for key in BOOK:
+        output = decide({key: (20, 100)}, generate)
+        print("runbook", key, output["mode"])
+        assert output["citation"] == key and output["note"] == BOOK[key][1]

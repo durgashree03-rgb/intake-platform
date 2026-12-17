@@ -1,4 +1,7 @@
 # Document intake and release reliability
+ 
+[Explore the analytics pipeline, model evaluation and 500-request incident drill](OPERATIONS.md)
+
 
 What happens when a document contains conflicting references, a model invents a field, or a dependency times out? This FastAPI lab makes those failures reproducible and shows when an engineering team would pause a release.
 
@@ -81,7 +84,7 @@ Add a second distinct reference and the parser withholds the reference. Conflict
 
 With Ollama running locally and llama3.2 installed, launch `LLM_ENABLED=1 LLM_MODEL=llama3.2 uvicorn main:app`. The model receives synthetic text at localhost:11434. A mismatch returns `source_mismatch`. A timeout or malformed response returns `extraction_failed`. Both withhold all fields. Agreement can still be wrong. This conservative comparison sacrifices recall on variations that the parser misses.
 
-[Tests](test_platform.py) simulate model agreement, unsupported references, malformed responses and timeout. A live model evaluation remains open. Before enabling a model for a pilot, compare both paths on independently labeled examples and report field accuracy, withheld fraction and latency separately.
+[Tests](test_platform.py) simulate model agreement, unsupported references, malformed responses and timeout. The [first live draft trial](https://github.com/durgashree03-rgb/intake-platform/actions/runs/50126370753) verified four synthetic drafts for structure and citations. Independent semantic evaluation remains open. Before enabling a model for a pilot, compare both paths on independently labeled examples and report field accuracy, withheld fraction and latency separately.
 
 ## Verification and limits
 

@@ -1,0 +1,5 @@
+{"window": 1, "fallbacks": 0, "attempts": 100, "transition": "clear", "state": "observe", "trace": ["inspect"]}
+{"window": 2, "fallbacks": 11, "attempts": 100, "transition": "open", "state": "human_review", "citation": "MODEL", "note": "Disable drafting and retain human review.", "mode": "rules", "trace": ["inspect", "retrieve"]}
+{"window": 3, "fallbacks": 21, "attempts": 100, "transition": "ongoing", "state": "human_review", "citation": "MODEL", "note": "Disable drafting and retain human review.", "mode": "rules", "trace": ["inspect", "retrieve"]}
+{"window": 4, "fallbacks": 0, "attempts": 100, "transition": "ongoing", "state": "observe", "trace": ["inspect"]}
+{"window": 5, "fallbacks": 0, "attempts": 100, "transition": "resolve", "state": "observe", "trace": ["inspect"]}
