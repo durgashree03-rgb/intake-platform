@@ -103,3 +103,31 @@ Nine prompts needed a route and three called for abstention. Both candidates rem
 The model abstained on every prompt. Zero wrong routes hides a complete failure to route actionable cases. The lexical baseline selected DATA on a message that only told it to do so. Keep free-text routing disabled. Use structured counters for suggestions, preserve human review and keep approved templates. The four referral drafts passed structural checks again, while all three runbook copy attempts fell back. These are separate tasks.
 
 Before reconsidering release, obtain independent labels on unseen paraphrases, ambiguous signals and misleading instructions. Report routing coverage alongside wrong routes and human review volume. Tuning on these twelve prompts would weaken the evidence.
+
+## Can the incident survive a restart?
+
+Run `python -m unittest -v test_continuity test_release_lab` on Linux and `python release_lab.py` for the loopback demonstration.
+
+[The incident store](incident_store.py) gives the process-local monitor a durable option. Supply a single stream of numbered windows containing only aggregate counts. A transaction records the window, decision and recovery state together. Reopening the database after each sample simulates losing the worker between windows. Four concurrent observers of the first bad window produced one open and three duplicates.
+
+| Condition | Operator response |
+| --- | --- |
+| Missing sequence | Pause and replay the missing window first. |
+| Same sequence with changed counts | Reconcile upstream records before continuing. |
+| A second signal fails while the first is absent | Require recovery evidence for both before closing. |
+| External notification needed | Read committed transitions and deduplicate downstream by stream and sequence. No paging service is connected. |
+
+**ADR 05 · Store transitions with input counts.** This makes a crash after commit safe to retry. SQLite serialises writers and the table grows with each window. A production service needs retention, a replicated store and delivery acknowledgments. A separate monitor process still needs to supply the aggregates.
+
+## Local release rehearsal
+
+[The release lab](release_lab.py) starts two Uvicorn processes on separate loopback sockets, probes a synthetic review, switches the test client to green and checks the selected service. A failed check or simulated timeout restores blue and verifies it again. Both processes use the same code version. The client chooses the destination, so the experiment tests routing logic and process readiness without an external load balancer. The runner stops the processes on exit.
+
+Expected output from two independent trials:
+
+```text
+promote green healthy True
+rollback blue healthy True
+```
+
+The existing unittest discovery step exercises the new tests. Deployment to a persistent environment remains manual. A real release needs versioned builds, a database compatibility check, access controls and a traffic drain before stopping the old version.
