@@ -2,7 +2,6 @@
  
 [Explore the analytics pipeline, model evaluation and 500-request incident drill](OPERATIONS.md)
 
-
 What happens when a document contains conflicting references, a model invents a field, or a dependency times out? This FastAPI lab makes those failures reproducible and shows when an engineering team would pause a release.
 
 The project uses synthetic input and was developed with AI assistance. It contains no employer code. Every intake response requires human review.
@@ -11,11 +10,9 @@ The project uses synthetic input and was developed with AI assistance. It contai
 
 **Start with the [review pipeline](DELIVERY.md)** for a synthetic healthcare fax, a rule-grounded assistant and replay-safe PostgreSQL reporting. Read the [evaluation](EVALUATION.md) for two extraction failures, or run the [outage drill](drill.py) to see when a release should stop.
 
-## Training and project origin
+## Why routing stays under human review
 
-This AI-assisted portfolio implementation draws on healthcare document workflow experience. The examples are invented and contain no patient records, employer code or course solutions.
-
-Intellipaat training included *Online Session-MS SQL Weekday-BC=261011* (SQL Assignment – 1, SQL Assignment – 2, SQL Assignment – 3, SQL Case Study – 1 and SQL Case Study – 2) and *Online Session-EPGC Cloud-BC=231111 B_(AWS)* (Assignment – Python Basic Constructs). The exercises covered Python fundamentals and working with relational data. My independent extension uses those skills to validate synthetic records, handle duplicates and aggregate daily results in PostgreSQL. The API and model workflow are independent of the course assignments.
+In a [12-prompt routing trial](OPERATIONS.md), the model abstained on every prompt. Three abstentions were correct, but nine requests needed a route. I kept automatic routing disabled. A separate [extraction test](EVALUATION.md) matched both expected fields in 8 of 10 synthetic examples. Neither exercise measures clinical accuracy.
 
 ## Model trial
 
@@ -89,3 +86,7 @@ With Ollama running locally and llama3.2 installed, launch `LLM_ENABLED=1 LLM_MO
 ## Verification and limits
 
 [GitHub Actions](.github/workflows/checks.yml) runs tests and the drill on pushes and pull requests. Deployment is manual. Run this demonstration on loopback only. The failure switch, lack of authentication and process-local metrics make it unsuitable for public hosting.
+
+## Training background
+
+I built this independent project after Intellipaat SQL and Python training. The original assignments remain private.
